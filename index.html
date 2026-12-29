@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohanasundaram S | AI & Data Science Portfolio</title>
+<meta name="description" content="Mohanasundaram S - AI & Data Science student portfolio: projects, skills, certificates and contact information.">
+<meta name="keywords" content="Mohanasundaram S, AI, Data Science, Machine Learning, Python, Java, SQL, Portfolio">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.focus-animation { display: inline-block; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; animation: focusGlow 2.2s ease-in-out infinite alternate; }
+.focus-animation span { display: inline-block; margin: 0 .25em; animation: focusPulse 1.1s ease-in-out infinite; }
+@keyframes focusGlow { from { opacity: .72; text-shadow: 0 0 2px rgba(130,80,255,.2); transform: translateY(0); } to { opacity: 1; text-shadow: 0 0 12px rgba(130,80,255,.7); transform: translateY(-2px); } }
+@keyframes focusPulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .focus-animation, .focus-animation span { animation: none; } }
+.certificate-card img { width: 100%; height: 200px; object-fit: contain; }
+
+/* Premium animations */
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 80px; }
+#progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg,#8250ff,#22d3ee); z-index: 10000; pointer-events: none; }
+main section > h2::after { content: ""; display: block; width: 64px; height: 4px; margin-top: 10px; border-radius: 4px; background: linear-gradient(90deg,#8250ff,#22d3ee); }
+.reveal { opacity: 0; translate: 0 36px; }
+.reveal.show { opacity: 1; translate: 0 0; transition: opacity .8s ease var(--d,0s), translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s), scale .35s ease, box-shadow .35s ease; }
+.project-card.show:hover, .certificate-card.show:hover, .skill-card.show:hover, .contact-card.show:hover, .education-card.show:hover { scale: 1.025; box-shadow: 0 18px 40px rgba(130,80,255,.28); }
+.certificate-card img { border-radius: 8px; transition: scale .5s ease; }
+.certificate-card:hover img { scale: 1.04; }
+.photo-frame { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { translate: 0 -12px; } }
+.project-btn, .resume-btn, .contact-form button { position: relative; overflow: hidden; }
+.project-btn::after, .resume-btn::after, .contact-form button::after { content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent); transform: skewX(-20deg); transition: left .6s ease; }
+.project-btn:hover::after, .resume-btn:hover::after, .contact-form button:hover::after { left: 125%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .photo-frame { animation: none; } .reveal.show, .certificate-card img { transition: none; } }
+
+/* Stats row */
+.about-grid { display: block !important; }
+.about-text { max-width: 70ch; margin-bottom: 28px; }
+.facts { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px; margin: 0; }
+.facts > div { display: flex !important; flex-direction: column-reverse; justify-content: center; align-items: center; gap: 8px; min-height: 130px; padding: 18px 10px !important; margin: 0; text-align: center; border: 1px solid rgba(130,80,255,.35) !important; border-radius: 14px; }
+.facts dt { margin: 0; }
+.facts dd { margin: 0; font-size: 2rem; font-weight: 800; }
+.facts dd.focus-animation { font-size: 1rem; line-height: 1.5; }
+.facts > div.show:hover { scale: 1.05; box-shadow: 0 14px 32px rgba(130,80,255,.3); }
+@media (max-width: 700px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+#education .edu-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 16px; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="loader">
+  <div class="loader-content">
+    <h2>Mohanasundaram S</h2>
+    <div class="loader-line"></div>
+  </div>
+</div>
+
+<nav>
+  <a href="#home" class="logo">Mohanasundaram S</a>
+  <button class="menu-icon" onclick="toggleMenu()" aria-label="Toggle menu">Menu</button>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#internships">Internships</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="home">
+  <div class="home-content">
+    <p class="hello">Hello, I'm</p>
+    <h1>Mohanasundaram S</h1>
+    <h2 id="typing-text" aria-live="polite"></h2>
+    <p class="home-sub">B.Tech Artificial Intelligence and Data Science student interested in Python, data analytics and machine learning.</p>
+    <div class="home-buttons">
+      <a href="#projects" class="project-btn">View my projects</a>
+      <a href="resume.pdf" download class="resume-btn">Download resume</a>
+    </div>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/mohana-sundaram-s-b347a6363" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SMOHANASUNDARAM3929" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:s.mohanasundaram3929@gmail.com">Email</a>
+    </div>
+  </div>
+  <div class="photo-frame">
+    <img src="profile.jpg" alt="Mohanasundaram S" class="profile-img">
+  </div>
+</section>
+
+<section id="about">
+  <h2>About me</h2>
+  <div class="about-grid">
+    <p class="about-text">
+      I am an Artificial Intelligence and Data Science student at Erode Sengunthar Engineering College.
+      I enjoy building practical software projects, developing web applications and exploring data analytics and machine learning. I am looking for opportunities to apply my technical skills to real-world problems.
+    </p>
+    <dl class="facts">
+      <div><dt>CGPA</dt><dd>8.14</dd></div>
+      <div><dt>Projects</dt><dd>5</dd></div>
+      <div><dt>Internships</dt><dd>3</dd></div>
+      <div><dt>Focus</dt><dd class="focus-animation">AI &amp; ML <span>|</span> DATA ANALYTICS</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="edu-grid">
+    <div class="education-card">
+      <h3>B.Tech, Artificial Intelligence and Data Science</h3>
+      <h4>Erode Sengunthar Engineering College</h4>
+      <p>2024 – 2028 · CGPA 8.14</p>
+    </div>
+    <div class="education-card">
+      <h3>Higher Secondary (Class XII), State Board</h3>
+      <h4>Government Higher Secondary School</h4>
+      <p>2023 – 2024 · 62%</p>
+    </div>
+    <div class="education-card">
+      <h3>Secondary (Class X), State Board</h3>
+      <h4>Government Higher Secondary School</h4>
+      <p>2021 – 2022 · 57%</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-container">
+    <div class="skill-card"><div class="skill-head"><h3>Python</h3><p>Intermediate</p></div><div class="skill-bar"><div class="skill-progress" data-level="80"></div></div></div>
+    <div class="skill-card"><div class="skill-head"><h3>Java</h3><p>Basic</p></div><div class="skill-bar"><div class="skill-progress" data-level="40"></div></div></div>
+    <div class="skill-card"><div class="skill-head"><h3>SQL</h3><p>Basic</p></div><div class="skill-bar"><div class="skill-progress" data-level="40"></div></div></div>
+    <div class="skill-card"><div class="skill-head"><h3>HTML &amp; CSS</h3><p>Basic</p></div><div class="skill-bar"><div class="skill-progress" data-level="40"></div></div></div>
+    <div class="skill-card"><div class="skill-head"><h3>Machine Learning</h3><p>Basic</p></div><div class="skill-bar"><div class="skill-progress" data-level="40"></div></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="project-container">
+    <article class="project-card">
+      <div>
+        <h3>Smart Resume Builder</h3>
+        <p>A web-based resume builder with customizable templates, color options, live preview and PDF export.</p>
+      </div>
+      <div class="project-meta">
+        <p class="stack">Python · Flask · ReportLab · SQLite3</p>
+        <div class="project-links"><a href="https://github.com/SMOHANASUNDARAM3929" target="_blank" rel="noopener">View on GitHub</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div>
+        <h3>InsightCommerce: E-Commerce Sales Analytics Dashboard</h3>
+        <p>Developed a dashboard to track revenue, profit, orders and customer insights using sample sales data.</p>
+      </div>
+      <div class="project-meta">
+        <p class="stack">Python · Flask · SQLite · Pandas</p>
+        <div class="project-links"><a href="https://github.com/SMOHANASUNDARAM3929" target="_blank" rel="noopener">View on GitHub</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div>
+        <h3>Sensor-Based Gas Leakage Detection System</h3>
+        <p>Developed a sensor-based hardware system with an alert mechanism for gas leaks.</p>
+      </div>
+      <div class="project-meta">
+        <p class="stack">Gas Sensor · Microcontroller</p>
+        <div class="project-links"><a href="https://github.com/SMOHANASUNDARAM3929" target="_blank" rel="noopener">View on GitHub</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div>
+        <h3>Personal Portfolio Website</h3>
+        <p>Built a responsive site showcasing profile, skills, projects and certifications.</p>
+      </div>
+      <div class="project-meta">
+        <p class="stack">HTML · CSS · JavaScript</p>
+        <div class="project-links"><a href="https://github.com/SMOHANASUNDARAM3929" target="_blank" rel="noopener">View on GitHub</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div>
+        <h3>Smart Complaint System</h3>
+        <p>A web system for managing and categorizing college complaints.</p>
+      </div>
+      <div class="project-meta">
+        <p class="stack">Python · SQL · Flask</p>
+        <div class="project-links"><a href="https://github.com/SMOHANASUNDARAM3929" target="_blank" rel="noopener">View on GitHub</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="internships">
+  <h2>Internships</h2>
+  <div class="certificate-container">
+    <div class="certificate-card">
+      <a href="brainery-spot-internship.webp" target="_blank" rel="noopener"><img src="brainery-spot-internship.webp" alt="Data Analytics Internship certificate" loading="lazy" onerror="this.parentElement.remove()"></a>
+      <h3>Data Analytics Internship</h3>
+      <p>Brainery Spot Technology · June 22 – July 16, 2026</p>
+    </div>
+    <div class="certificate-card">
+      <a href="esec-ml-internship.jpg" target="_blank" rel="noopener"><img src="esec-ml-internship.jpg" alt="Machine Learning Internship certificate" loading="lazy" onerror="this.parentElement.remove()"></a>
+      <h3>Machine Learning Internship</h3>
+      <p>ESEC College · June 15 – 19</p>
+    </div>
+    <div class="certificate-card">
+      <a href="marcello-internship.jpg" target="_blank" rel="noopener"><img src="marcello-internship.jpg" alt="Full Stack Development Internship certificate" loading="lazy" onerror="this.parentElement.remove()"></a>
+      <h3>Full Stack Development Internship</h3>
+      <p>Marcello Tech · Sept 21 – 28, 2026</p>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <h2>Certificates</h2>
+  <div class="certificate-container">
+    <div class="certificate-card">
+      <a href="nptel-ml.jpg" target="_blank" rel="noopener"><img src="nptel-ml.jpg" alt="NPTEL: Machine Learning certificate" loading="lazy" onerror="this.parentElement.remove()"></a>
+      <h3>NPTEL: Machine Learning</h3>
+      <p>Course certification</p>
+    </div>
+    <div class="certificate-card">
+      <a href="nptel-cloud.jpg" target="_blank" rel="noopener"><img src="nptel-cloud.jpg" alt="NPTEL: Cloud Computing certificate" loading="lazy" onerror="this.parentElement.remove()"></a>
+      <h3>NPTEL: Cloud Computing</h3>
+      <p>Course certification</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-wrap">
+    <div class="contact-container">
+      <div class="contact-card"><h3>Email</h3><a href="mailto:s.mohanasundaram3929@gmail.com">s.mohanasundaram3929@gmail.com</a></div>
+      <div class="contact-card"><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/mohana-sundaram-s-b347a6363" target="_blank" rel="noopener">mohana-sundaram-s</a></div>
+      <div class="contact-card"><h3>GitHub</h3><a href="https://github.com/SMOHANASUNDARAM3929" target="_blank" rel="noopener">SMOHANASUNDARAM3929</a></div>
+    </div>
+    <div>
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/moevkzzp" method="POST">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" placeholder="Your message" rows="5" required></textarea>
+        <button type="submit">Send message</button>
+      </form>
+      <p id="form-status" role="status"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2027 Mohanasundaram S. All rights reserved.</p>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+<script>
+(function () {
+  var bar = document.getElementById('progress');
+  addEventListener('scroll', function () {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+  }, { passive: true });
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('main section > h2, .about-text, .facts > div, .education-card, .skill-card, .project-card, .certificate-card, .contact-card, .contact-form').forEach(function (el) {
+    el.style.setProperty('--d', (Array.prototype.indexOf.call(el.parentNode.children, el) % 4) * 0.15 + 's');
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+})();
+</script>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, end = parseFloat(el.textContent), dec = (el.textContent.split('.')[1] || '').length, start = null;
+      function step(t) {
+        if (start === null) start = t;
+        var p = Math.min((t - start) / 1500, 1);
+        el.textContent = (end * (1 - Math.pow(1 - p, 3))).toFixed(dec);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.facts dd:not(.focus-animation)').forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
